@@ -3,6 +3,7 @@
 !/.gitignore
 !/README.md
 !/LICENSE
+!/docs/
 !/wp-content/
 /wp-content/*
 !/wp-content/themes/
