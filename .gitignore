@@ -1,0 +1,10 @@
+# Only the child theme is tracked; WordPress core, uploads and other plugins/themes stay on the server.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/bevesi-child/
