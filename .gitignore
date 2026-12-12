@@ -1,9 +1,11 @@
-# Only the child theme is tracked; WordPress core, uploads and other plugins/themes stay on the server.
+# Tracked: the child theme, the headless storefront and small WordPress add-ons; WordPress core, uploads and other plugins/themes stay on the server.
 /*
 !/.gitignore
 !/README.md
 !/LICENSE
 !/docs/
+!/storefront/
+!/wordpress/
 !/wp-content/
 /wp-content/*
 !/wp-content/themes/
