@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { LINKS } from "@/lib/config";
 import { useCart } from "./cart-provider";
-import { BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
+import { BagIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
+import { useMenu } from "./menu-context";
 
 export const NAV = [
   { href: "/shop", label: "Shop all" },
@@ -18,7 +18,7 @@ export const NAV = [
 
 export function Header() {
   const { count, ready } = useCart();
-  const [open, setOpen] = useState(false);
+  const { open, setOpen } = useMenu();
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-card/95 backdrop-blur">
@@ -70,35 +70,6 @@ export function Header() {
         </div>
       </div>
 
-      {open ? (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button type="button" className="absolute inset-0 bg-ink/30" aria-label="Close menu" onClick={() => setOpen(false)} />
-          <div className="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col bg-card shadow-xl">
-            <div className="flex h-16 items-center justify-between border-b border-line px-4">
-              <span className="font-display text-xl">Par Saison</span>
-              <button type="button" className="rounded-[var(--radius-ui)] p-2" aria-label="Close menu" onClick={() => setOpen(false)}>
-                <CloseIcon />
-              </button>
-            </div>
-            <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-2 py-4" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }}>
-              <ul className="space-y-1">
-                {NAV.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="block rounded-[var(--radius-ui)] px-3 py-3 text-base text-ink hover:bg-raised">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <a href={LINKS.account} className="block rounded-[var(--radius-ui)] px-3 py-3 text-base text-ink hover:bg-raised">
-                    My account
-                  </a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      ) : null}
     </header>
   );
 }
