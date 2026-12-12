@@ -6,7 +6,7 @@ import type { Product } from "@/lib/types";
 import { useCart } from "./cart-provider";
 
 function norm(s: string) {
-  return s.toLowerCase().replace(/^pa_/, "").trim();
+  return s.toLowerCase().replace(/^pa_/, "").replace(/[^a-z0-9]/g, "");
 }
 
 export function AddToCart({ product }: { product: Product }) {
@@ -25,7 +25,10 @@ export function AddToCart({ product }: { product: Product }) {
         v.attributes.every((va) => {
           const opt = options.find((o) => norm(o.name) === norm(va.name) || norm(o.taxonomy) === norm(va.name));
           if (!opt) return true;
-          return va.value === "" || norm(va.value) === norm(selected[opt.name]);
+          if (va.value === "") return true;
+          // Global attributes report the term slug, local ones the raw value ("Dark Chocolate").
+          const term = opt.terms.find((t) => t.slug === selected[opt.name]);
+          return norm(va.value) === norm(selected[opt.name]) || (term ? norm(va.value) === norm(term.name) : false);
         }),
       ) ?? null
     );
@@ -54,7 +57,7 @@ export function AddToCart({ product }: { product: Product }) {
     <div className="space-y-6">
       {options.map((o) => (
         <fieldset key={o.name}>
-          <legend className="mb-2 text-sm font-medium">
+          <legend className="mb-2 text-sm font-medium capitalize">
             {o.name}
             {selected[o.name] ? <span className="ml-2 font-normal text-ink-2">{o.terms.find((t) => t.slug === selected[o.name])?.name}</span> : null}
           </legend>
