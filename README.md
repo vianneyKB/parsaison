@@ -18,3 +18,8 @@ Only custom code is tracked here: `wp-content/themes/bevesi-child`, the headless
 5. Merge `design` into `main` once it's live.
 
 Database exports are kept outside this repo.
+
+## Working safely
+
+- Local or staging copy and the push/pull rules: [docs/local-staging.md](docs/local-staging.md)
+- Weekly and monthly checks: [docs/maintenance.md](docs/maintenance.md)
