@@ -2,7 +2,7 @@
 
 Multi-store ecommerce: [parsaison.com](https://parsaison.com), a WordPress + WooCommerce + Dokan marketplace on the Bevesi theme.
 
-Only custom code is tracked here: `wp-content/themes/bevesi-child`. WordPress core, uploads, plugins and the database stay on the server (see `.gitignore`). Plugin inventory: [docs/plugins.md](docs/plugins.md).
+Only custom code is tracked here: `wp-content/themes/bevesi-child`, the headless storefront in `storefront/` (Next.js on Vercel), and small WordPress add-ons in `wordpress/`. WordPress core, uploads, plugins and the database stay on the server (see `.gitignore`). Plugin inventory: [docs/plugins.md](docs/plugins.md). Project notes (Obsidian-ready): [docs/obsidian/](docs/obsidian/).
 
 ## Branches
 
